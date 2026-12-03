@@ -24,11 +24,10 @@ const modelKey = params.get('model') || 'metro-one';
 // BLENDER MODEL PATHS
 
 const modelPaths = {
-    'metro-one': './models/metro-one.glb',
-    'metro-plus': './models/metro-plus.glb',
-    'metro-max': './models/metro-max.glb'
+    'metro-one': '../models/metro-one.glb',
+    'metro-plus': '../models/metro-plus.glb',
+    'metro-max': '../models/metro-max.glb'
 };
-
 
 // THREE.JS VARIABLES
 
