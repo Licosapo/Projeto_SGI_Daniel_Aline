@@ -1,4 +1,76 @@
-/* Contentor das imagens nos cartões do index.html */
+:root {
+  --scoot-dark: #162923;
+  --scoot-dark-hover: #0e1b17;
+  --scoot-canvas-bg: #dbe0d8;
+  --scoot-footer-bg: #f3f5f0;
+  --scoot-border: #e2e6e1;
+  --scoot-muted: #5c6662;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--scoot-dark);
+  background-color: #ffffff;
+  /* Espaço reservado para a navbar e footer fixos não taparem o conteúdo */
+  padding-top: 75px;
+  padding-bottom: 70px;
+}
+
+/* Navbar fixa no topo */
+.navbar-custom {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--scoot-border);
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+  z-index: 1030;
+}
+
+.brand-logo {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--scoot-dark);
+  text-decoration: none;
+}
+
+.brand-logo:hover {
+  color: var(--scoot-dark);
+}
+
+.nav-link-custom {
+  color: var(--scoot-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 0.95rem;
+}
+
+.nav-link-custom:hover {
+  color: var(--scoot-dark-hover);
+}
+
+/* Hero */
+.hero-title {
+  font-weight: 700;
+  font-size: 2.35rem;
+  letter-spacing: -0.02em;
+}
+
+.hero-subtitle {
+  color: var(--scoot-muted);
+  font-size: 1rem;
+}
+
+/* Cards do Catálogo */
+.scooter-card {
+  border: 1px solid var(--scoot-border);
+  border-radius: 0;
+  padding: 1rem;
+  background-color: #ffffff;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Contentor das imagens nos cartões (sem cortes) */
 .product-image-container,
 .threejs-viewport {
   width: 100%;
@@ -13,7 +85,6 @@
   padding: 12px;
 }
 
-/* Força a imagem a caber inteira sem cortar nem esticar */
 .product-image-container img,
 .threejs-viewport img,
 .scooter-card img {
@@ -23,4 +94,60 @@
   height: auto !important;
   object-fit: contain !important;
   display: block;
+}
+
+.scooter-title {
+  font-weight: 600;
+  font-size: 1.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.scooter-price {
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin-bottom: 0.75rem;
+}
+
+.scooter-tagline {
+  color: var(--scoot-muted);
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.scooter-specs {
+  color: var(--scoot-muted);
+  font-size: 0.78rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Botão escuro "View details" */
+.btn-scoot {
+  background-color: var(--scoot-dark);
+  color: #ffffff;
+  border-radius: 0;
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 0.65rem 1rem;
+  width: 100%;
+  border: none;
+  margin-top: auto;
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.btn-scoot:hover {
+  background-color: var(--scoot-dark-hover);
+  color: #ffffff;
+}
+
+/* Footer fixo no fundo */
+.footer-custom {
+  background-color: var(--scoot-footer-bg);
+  border-top: 1px solid var(--scoot-border);
+  padding: 1.25rem 0;
+  font-size: 0.85rem;
+  color: var(--scoot-muted);
+  z-index: 1030;
 }
