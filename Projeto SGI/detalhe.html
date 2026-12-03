@@ -1,73 +1,284 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Scoot3D — Metro One</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="./detalhe.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Scoot3D — Metro One</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./detalhe.css">
 </head>
+
 <body class="detail-page">
-  <header class="navbar-custom fixed-top">
-    <div class="container d-flex justify-content-between align-items-center">
-      <a href="index.html" class="brand-logo">Scoot3D</a>
-      <a href="index.html#scooters" class="nav-link-custom">Electric scooters</a>
-    </div>
-  </header>
 
-  <main class="container detail-container">
-    <a class="back-link" href="index.html#scooters"><span aria-hidden="true">←</span> All electric scooters</a>
+    <!-- HEADER -->
+    <header class="navbar-custom fixed-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="brand-logo">Scoot3D</a>
 
-    <section class="product-overview" aria-labelledby="product-name">
-      <div class="product-visual-column">
-        <div class="product-visual" id="product-viewer" aria-label="Product visualization area">
-          <!-- Replace this image with the Three.js canvas when the Blender model is integrated. -->
-          <img id="product-image" src="metro-one.jpg" alt="Metro One electric scooter">
-          <div class="viewer-label">Product preview</div>
+            <a href="index.html#scooters" class="nav-link-custom">
+                Electric scooters
+            </a>
         </div>
-        <p class="product-caption" id="product-caption">A little less traffic. A lot more freedom.</p>
-      </div>
+    </header>
 
-      <div class="product-information">
-        <h1 id="product-name">Metro One</h1>
-        <p class="detail-price" id="product-price">$499</p>
-        <p class="product-description" id="product-description">Make the everyday a little more electric. Light enough to carry upstairs, ready for coffee runs, and built to make your daily commute feel like the best part of your day.</p>
 
-        <dl class="quick-specs">
-          <div><dt>Range:</dt><dd id="spec-range">25 mi</dd></div>
-          <div><dt>Top speed:</dt><dd id="spec-speed">20 mph</dd></div>
-          <div><dt>Weight:</dt><dd id="spec-weight">29 lb</dd></div>
-          <div><dt>Colour:</dt><dd id="spec-colour">Charcoal</dd></div>
-        </dl>
+    <main class="container detail-container">
 
-        <div class="product-benefits" aria-label="Purchase benefits">
-          <span>Free shipping</span><span>30-day returns</span><span>2-year warranty</span>
+        <!-- BACK LINK -->
+        <a class="back-link" href="index.html#scooters">
+            <span>←</span> All electric scooters
+        </a>
+
+
+        <!-- PRODUCT DETAILS -->
+        <section class="product-overview">
+
+            <!-- PRODUCT VISUAL -->
+            <div class="product-visual-column">
+
+                <div class="product-visual" id="product-viewer">
+
+                    <!-- STATIC IMAGE -->
+                    <img
+                        id="product-image"
+                        src="metro-one.jpg"
+                        alt="Metro One electric scooter">
+
+
+                    <!-- 3D MODEL CONTAINER -->
+                    <div
+                        id="model-3d-container"
+                        class="model-3d-container"
+                        hidden>
+
+                        <div
+                            class="model-3d-placeholder"
+                            id="model-3d-status">
+
+                            Select 3D to load the interactive model.
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- 2D / 3D BUTTONS -->
+                    <div class="viewer-switch">
+
+                        <button
+                            type="button"
+                            class="viewer-switch-btn active"
+                            id="show-static"
+                            aria-pressed="true">
+
+                            2D
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="viewer-switch-btn"
+                            id="show-3d"
+                            aria-pressed="false">
+
+                            3D
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <p class="product-caption" id="product-caption">
+                    A little less traffic. A lot more freedom.
+                </p>
+
+            </div>
+
+
+            <!-- PRODUCT INFORMATION -->
+            <div class="product-information">
+
+                <h1 id="product-name">Metro One</h1>
+
+                <p class="detail-price" id="product-price">
+                    $499
+                </p>
+
+                <p class="product-description" id="product-description">
+                    Make the everyday a little more electric.
+                    Light enough to carry upstairs, ready for coffee runs,
+                    and built to make your daily commute feel like
+                    the best part of your day.
+                </p>
+
+
+                <!-- QUICK SPECIFICATIONS -->
+                <dl class="quick-specs">
+
+                    <div>
+                        <dt>Range:</dt>
+                        <dd id="spec-range">25 mi</dd>
+                    </div>
+
+                    <div>
+                        <dt>Top speed:</dt>
+                        <dd id="spec-speed">20 mph</dd>
+                    </div>
+
+                    <div>
+                        <dt>Weight:</dt>
+                        <dd id="spec-weight">29 lb</dd>
+                    </div>
+
+                    <div>
+                        <dt>Colour:</dt>
+                        <dd id="spec-colour">Charcoal</dd>
+                    </div>
+
+                </dl>
+
+
+                <!-- PRODUCT BENEFITS -->
+                <div class="product-benefits">
+
+                    <span>Free shipping</span>
+                    <span>30-day returns</span>
+                    <span>2-year warranty</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TECHNICAL SPECIFICATIONS -->
+        <section class="technical-section">
+
+            <h2 id="technical-title">
+                Light on your feet.
+            </h2>
+
+            <p class="technical-intro">
+                A compact folding design and lightweight frame
+                make the last mile feel effortless.
+            </p>
+
+
+            <dl class="technical-specs">
+
+                <div>
+                    <dt>Motor</dt>
+                    <dd id="technical-motor">350 W</dd>
+                </div>
+
+                <div>
+                    <dt>Charge time</dt>
+                    <dd id="technical-charge">4–5 hours</dd>
+                </div>
+
+                <div>
+                    <dt>Max. rider weight</dt>
+                    <dd id="technical-rider">220 lb</dd>
+                </div>
+
+                <div>
+                    <dt>Foldable</dt>
+                    <dd id="technical-foldable">Yes</dd>
+                </div>
+
+            </dl>
+
+
+            <p class="technical-note">
+                Range and speed vary with rider weight,
+                terrain and riding conditions.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer-custom">
+
+        <div class="container d-flex justify-content-between align-items-center">
+
+            <span class="fw-medium text-dark">
+                Less traffic. More living.
+            </span>
+
+            <span>© 2026 Scoot3D</span>
+
         </div>
-      </div>
-    </section>
 
-    <section class="technical-section" aria-labelledby="technical-title">
-      <h2 id="technical-title">Light on your feet.</h2>
-      <p class="technical-intro">A compact folding design and lightweight frame make the last mile feel effortless.</p>
-      <dl class="technical-specs">
-        <div><dt>Motor</dt><dd id="technical-motor">350 W</dd></div>
-        <div><dt>Charge time</dt><dd id="technical-charge">4–5 hours</dd></div>
-        <div><dt>Max. rider weight</dt><dd id="technical-rider">220 lb</dd></div>
-        <div><dt>Foldable</dt><dd id="technical-foldable">Yes</dd></div>
-      </dl>
-      <p class="technical-note">Range and speed vary with rider weight, terrain and riding conditions.</p>
-    </section>
-  </main>
+    </footer>
 
-  <footer class="footer-custom">
-    <div class="container d-flex justify-content-between align-items-center">
-      <span class="fw-medium text-dark">Less traffic. More living.</span>
-      <span>© 2026 Scoot3D</span>
-    </div>
-  </footer>
 
-  <script src="./detalhe.js"></script>
+    <!-- PRODUCT INFORMATION -->
+    <script src="./detalhe.js"></script>
+
+
+    <!-- 2D / 3D SWITCH -->
+    <script>
+
+        const staticButton = document.getElementById("show-static");
+        const threeButton = document.getElementById("show-3d");
+
+        const image = document.getElementById("product-image");
+        const modelContainer = document.getElementById("model-3d-container");
+
+
+        // STATIC IMAGE (2D)
+        staticButton.addEventListener("click", function () {
+
+            image.hidden = false;
+            modelContainer.hidden = true;
+
+            staticButton.classList.add("active");
+            threeButton.classList.remove("active");
+
+            staticButton.setAttribute("aria-pressed", "true");
+            threeButton.setAttribute("aria-pressed", "false");
+
+        });
+
+
+        // BLENDER MODEL (3D)
+        threeButton.addEventListener("click", function () {
+
+            image.hidden = true;
+            modelContainer.hidden = false;
+
+            threeButton.classList.add("active");
+            staticButton.classList.remove("active");
+
+            threeButton.setAttribute("aria-pressed", "true");
+            staticButton.setAttribute("aria-pressed", "false");
+
+            // Notify the 3D viewer
+            window.dispatchEvent(
+                new Event("scoot3d:show-model")
+            );
+
+        });
+
+    </script>
+
+
+    <!-- THREE.JS VIEWER -->
+    <script type="module" src="./viewer3d.js"></script>
+
 </body>
 </html>
