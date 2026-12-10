@@ -141,6 +141,39 @@ body {
   background-color: var(--scoot-dark-hover);
   color: #ffffff;
 }
+.discounted-price {
+  color: red;
+}
+
+.original-price {
+  text-decoration: line-through;
+  color: var(--scoot-muted);
+  margin-left: 0.5rem;
+}
+
+.discount-percentage {
+  color: green;
+  font-weight: bold;
+  margin-left: 0.5rem;
+}
+
+.round-button {
+  background-color: white;
+  color: var(--scoot-dark);
+  border-radius: 5%;
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 0.65rem 1rem;
+  width: auto;
+  height: auto;
+  border: 1px solid black;
+  margin-top: auto;
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
 
 /* Footer fixo no fundo */
 .footer-custom {
