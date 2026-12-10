@@ -36,7 +36,7 @@
 .product-overview {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 48px;
+  gap: 4px;
   align-items: start;
   max-width: 1050px;
   margin: 0 auto;
@@ -58,6 +58,10 @@
   min-height: 260px;
   background: var(--scoot-canvas-bg);
   overflow: hidden;
+}
+
+.change-animation-buttons {
+  margin-top: 10px;
 }
 
 /* 2D / 3D BUTTONS */
@@ -337,6 +341,9 @@
   .detail-page .footer-custom .container {
     gap: 12px;
     font-size: 0.72rem;
+  }
+  .animation-buttons {
+    margin-top: 10px;
   }
 
 }

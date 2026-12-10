@@ -1,27 +1,27 @@
 const scooterModels = {
   'metro-one': {
-    name: 'Metro One', price: '$499',
+    name: 'Metro One', price: '€249.50 €499 50% OFF',
     image: '../imagens/metro-one.png',
     caption: 'A little less traffic. A lot more freedom.',
     description: 'Make the everyday a little more electric. Light enough to carry upstairs, ready for coffee runs, and built to make your daily commute feel like the best part of your day.',
-    range: '25 mi', speed: '20 mph', weight: '29 lb', colour: 'Charcoal',
-    motor: '350 W', charge: '4–5 hours', rider: '220 lb', foldable: 'Yes'
+    range: '40 km', speed: '30 km/h', weight: '13 kg', colour: 'Charcoal',
+    motor: '350 W', charge: '4-5 hours', rider: '100 kg', foldable: 'Yes'
   },
   'metro-plus': {
-    name: 'Metro Plus', price: '$749',
+    name: 'Metro Plus', price: '€749',
     image: '../imagens/metro-plus.png',
     caption: 'Go further. Feel every bit less.',
     description: 'More range for longer days. A comfortable, dependable ride designed to make everyday journeys feel effortless.',
-    range: '40 mi', speed: '20 mph', weight: '36 lb', colour: 'Charcoal',
-    motor: '—', charge: '—', rider: '—', foldable: '—'
+    range: '40 km', speed: '30 km/h', weight: '13 kg', colour: 'Charcoal',
+    motor: '350 W', charge: '4-5 hours', rider: '100 kg', foldable: 'Yes'
   },
   'metro-max': {
-    name: 'Metro Max', price: '$999',
+    name: 'Metro Max', price: '€999',
     image: '../imagens/metro-max.png',
     caption: 'More power for whatever’s next.',
     description: 'Extra range and power for riders who want to go further. Built for confident everyday commuting.',
-    range: '55 mi', speed: '20 mph', weight: '44 lb', colour: 'Charcoal',
-    motor: '—', charge: '—', rider: '—', foldable: '—'
+    range: '55 km', speed: '30 km/h', weight: '13 kg', colour: 'Charcoal',
+    motor: '750 W', charge: '8-9 hours', rider: '130 kg', foldable: 'Yes'
   }
 };
 
