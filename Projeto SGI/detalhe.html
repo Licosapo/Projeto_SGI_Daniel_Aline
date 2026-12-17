@@ -4,11 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Scoot3D — Metro One</title>
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./style.css">
@@ -21,13 +19,9 @@
   <header class="navbar-custom fixed-top">
     <div class="container d-flex justify-content-between align-items-center">
       <a href="index.html" class="brand-logo">Scoot3D</a>
-
-      <a href="index.html#scooters" class="nav-link-custom">
-        Electric scooters
-      </a>
+      <a href="index.html#scooters" class="nav-link-custom">Electric scooters</a>
     </div>
   </header>
-
 
   <main class="container detail-container">
 
@@ -35,7 +29,6 @@
     <a class="back-link" href="index.html#scooters">
       <span>←</span> All electric scooters
     </a>
-
 
     <!-- PRODUCT DETAILS -->
     <section class="product-overview">
@@ -45,48 +38,84 @@
 
         <div class="product-visual" id="product-viewer">
 
-          <!-- STATIC IMAGE -->
+          <!-- STATIC IMAGE (2D) -->
           <img id="product-image" src="../imagens/metro-one.png" alt="Metro One electric scooter">
-
 
           <!-- 3D MODEL CONTAINER -->
           <div id="model-3d-container" class="model-3d-container" hidden>
-
             <div class="model-3d-placeholder" id="model-3d-status">
-
               Select 3D to load the interactive model.
-
             </div>
-
+            <div id="hotspot-layer" class="hotspot-layer" hidden></div>
           </div>
 
+          <!-- 3D TOP OVERLAY -->
+          <div class="viewer-top-overlay" id="viewer-top-overlay" hidden>
+            <span class="viewer-hint">Drag to orbit · Scroll to zoom · Right-drag to pan</span>
+            <button type="button" class="viewer-pill-btn" id="toggle-hotspots-btn" aria-pressed="false">
+              Hotspots
+            </button>
+          </div>
 
-          <!-- 2D / 3D BUTTONS -->
+          <!-- RIDE SIMULATION HUD -->
+          <div class="ride-hud" id="ride-hud" hidden>
+            <span class="ride-dot" aria-hidden="true"></span>
+            Riding simulation active
+          </div>
+
+          <!-- HOTSPOT DETAIL CARD -->
+          <div class="hotspot-card" id="hotspot-card" hidden>
+            <div class="hotspot-card-header">
+              <strong id="hotspot-title">Component</strong>
+              <button type="button" class="hotspot-close" id="hotspot-close" aria-label="Close detail">×</button>
+            </div>
+            <p id="hotspot-body"></p>
+          </div>
+
+          <!-- 2D / 3D SWITCH -->
           <div class="viewer-switch">
+            <button type="button" class="viewer-switch-btn active" id="show-static" aria-pressed="true">2D</button>
+            <button type="button" class="viewer-switch-btn" id="show-3d" aria-pressed="false">3D</button>
+          </div>
 
-            <button type="button" class="viewer-switch-btn active" id="show-static" aria-pressed="true">
-
-              2D
-
-            </button>
-
-            <button type="button" class="viewer-switch-btn" id="show-3d" aria-pressed="false">
-
-              3D
-
-            </button>
-
+          <!-- CAMERA ANGLE PRESETS -->
+          <div class="camera-presets" id="camera-presets" hidden aria-label="Camera angles">
+            <button type="button" class="camera-preset-btn active" data-camera="three-quarter">3/4</button>
+            <button type="button" class="camera-preset-btn" data-camera="side">Side</button>
+            <button type="button" class="camera-preset-btn" data-camera="front">Front</button>
+            <button type="button" class="camera-preset-btn" data-camera="top">Top</button>
+            <button type="button" class="camera-preset-btn" data-camera="cockpit">Cockpit</button>
           </div>
 
         </div>
 
-
         <p class="product-caption" id="product-caption">
-          A little less traffic. A lot more freedom.
+          Small footprint. Big freedom.
         </p>
 
-      </div>
+        <!-- 3D ENVIRONMENT & STEERING CONTROLS -->
+        <div class="viewer-controls-bar" aria-label="3D scene and steering controls">
+          <div class="control-group">
+            <span class="control-label">Environment</span>
+            <div class="segmented-control" role="group" aria-label="3D Environment">
+              <button type="button" class="segmented-btn active" data-env="studio" aria-pressed="true">Studio</button>
+              <button type="button" class="segmented-btn" data-env="urban" aria-pressed="false">Urban</button>
+              <button type="button" class="segmented-btn" data-env="night" aria-pressed="false">Night</button>
+            </div>
+          </div>
 
+          <div class="control-group control-group-steer">
+            <label class="control-label" for="steer-slider">
+              Steering <span id="steer-readout">0°</span>
+            </label>
+            <div class="steer-slider-wrap">
+              <input type="range" id="steer-slider" min="-28" max="28" step="1" value="0">
+              <button type="button" class="steer-center-btn" id="steer-center-btn" title="Center handlebar">Center</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
 
       <!-- PRODUCT INFORMATION -->
       <div class="product-information">
@@ -106,181 +135,354 @@
           the best part of your day.
         </p>
 
-
         <!-- QUICK SPECIFICATIONS -->
         <dl class="quick-specs">
-
           <div>
             <dt>Range:</dt>
-            <dd id="spec-range">40 km</dd>
+            <dd id="spec-range">25 km</dd>
           </div>
-
           <div>
             <dt>Top speed:</dt>
-            <dd id="spec-speed">30 km/h</dd>
+            <dd id="spec-speed">20 km/h</dd>
           </div>
-
           <div>
             <dt>Weight:</dt>
-            <dd id="spec-weight">13 kg</dd>
+            <dd id="spec-weight">6 kg</dd>
           </div>
-
           <div>
             <dt>Colour:</dt>
-            <dd id="spec-colour">Charcoal</dd>
+            <dd id="spec-colour">Original (Arctic & Charcoal)</dd>
           </div>
-
         </dl>
-
 
         <!-- PRODUCT BENEFITS -->
         <div class="product-benefits">
-
           <span>Free shipping</span>
           <span>30-day returns</span>
           <span>2-year warranty</span>
-
         </div>
-        <div class="change-animation-buttons">
-          <button type="button" class="round-button animation-buttons change-colour-animation">
-            Change Colour
-          </button>
 
-          <button type="button" class="round-button animation-buttons fold-scooter-animation">
-            Fold Scooter
-          </button>
+        <!-- 3D CUSTOMIZATION & ANIMATION PANEL -->
+        <div class="interaction-panel">
+          <div class="colour-swatches-row">
+            <span class="control-label">Finish</span>
+            <div class="colour-swatches" id="colour-swatches" role="group" aria-label="Scooter colour finishes"></div>
+          </div>
 
-          <button type="button" class="round-button animation-buttons riding-position-animation">
-            Riding Position
-          </button>
+          <div class="change-animation-buttons">
+            <button type="button" class="round-button animation-buttons change-colour-animation" id="btn-change-colour">
+              Change Colour
+            </button>
 
-          <button type="button" class="round-button animation-buttons reset-view-animation">
-            Reset View
-          </button>
+            <button type="button" class="round-button animation-buttons fold-scooter-animation" id="btn-fold-scooter" aria-pressed="false">
+              Fold Scooter
+            </button>
+
+            <button type="button" class="round-button animation-buttons riding-position-animation" id="btn-riding-position" aria-pressed="false">
+              Riding Position
+            </button>
+
+            <button type="button" class="round-button animation-buttons lights-animation" id="btn-lights" aria-pressed="false">
+              Lights: Off
+            </button>
+
+            <button type="button" class="round-button animation-buttons reset-view-animation" id="btn-reset-view">
+              Reset View
+            </button>
+          </div>
         </div>
 
       </div>
 
     </section>
 
-
     <!-- TECHNICAL SPECIFICATIONS -->
     <section class="technical-section">
+      <h2 id="technical-title">Light on your feet.</h2>
 
-      <h2 id="technical-title">
-        Light on your feet.
-      </h2>
-
-      <p class="technical-intro">
-        A compact folding design and lightweight frame
-        make the last mile feel effortless.
+      <p class="technical-intro" id="technical-intro">
+        An ultra-compact folding frame and nimble city tuning make the last mile feel effortless.
       </p>
 
-
       <dl class="technical-specs">
-
         <div>
           <dt>Motor</dt>
-          <dd id="technical-motor">350 W</dd>
+          <dd id="technical-motor">250 W</dd>
         </div>
-
         <div>
           <dt>Charge time</dt>
-          <dd id="technical-charge">4-5 hours</dd>
+          <dd id="technical-charge">3-4 hours</dd>
         </div>
-
         <div>
           <dt>Max. rider weight</dt>
           <dd id="technical-rider">100 kg</dd>
         </div>
-
         <div>
           <dt>Foldable</dt>
           <dd id="technical-foldable">Yes</dd>
         </div>
-
       </dl>
 
-
       <p class="technical-note">
-        Range and speed vary with rider weight,
-        terrain and riding conditions.
+        Range and speed vary with rider weight, terrain and riding conditions.
       </p>
-
     </section>
 
   </main>
 
+  <!-- ORDER MODAL -->
+  <div class="order-modal-backdrop" id="order-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+    <div class="order-modal-dialog">
+      <div class="order-modal-header">
+        <h3 id="order-modal-title">Reserve your scooter</h3>
+        <button type="button" class="order-modal-close" data-close-order-modal aria-label="Close">×</button>
+      </div>
+      <div class="order-modal-body">
+        <dl class="order-summary-list">
+          <div>
+            <dt>Model</dt>
+            <dd id="order-summary-model">Metro One</dd>
+          </div>
+          <div>
+            <dt>Finish</dt>
+            <dd id="order-summary-colour">Original</dd>
+          </div>
+          <div>
+            <dt>Total</dt>
+            <dd id="order-summary-price">€249.50</dd>
+          </div>
+        </dl>
+        <p class="order-perks">Includes free shipping, 30-day returns and 2-year warranty.</p>
+        <div class="order-feedback" id="order-feedback" hidden></div>
+      </div>
+      <div class="order-modal-footer">
+        <button type="button" class="round-button" data-close-order-modal>Cancel</button>
+        <button type="button" class="btn btn-scoot order-confirm-btn" id="order-confirm-btn">Confirm order</button>
+      </div>
+    </div>
+  </div>
 
   <!-- FOOTER -->
   <footer class="footer-custom">
-
     <div class="container d-flex justify-content-between align-items-center">
-
-      <span class="fw-medium text-dark">
-        Less traffic. More living.
-      </span>
-
+      <span class="fw-medium text-dark">Less traffic. More living.</span>
       <span>© 2026 Scoot3D</span>
-
     </div>
-
   </footer>
-
 
   <!-- PRODUCT INFORMATION -->
   <script src="./detalhe.js"></script>
 
-
-  <!-- 2D / 3D SWITCH -->
-  <script>
-
-    const staticButton = document.getElementById("show-static");
-    const threeButton = document.getElementById("show-3d");
-
-    const image = document.getElementById("product-image");
-    const modelContainer = document.getElementById("model-3d-container");
-
-
-    // STATIC IMAGE (2D)
-    staticButton.addEventListener("click", function () {
-
-      image.hidden = false;
-      modelContainer.hidden = true;
-
-      staticButton.classList.add("active");
-      threeButton.classList.remove("active");
-
-      staticButton.setAttribute("aria-pressed", "true");
-      threeButton.setAttribute("aria-pressed", "false");
-
-    });
-
-
-    // BLENDER MODEL (3D)
-    threeButton.addEventListener("click", function () {
-
-      image.hidden = true;
-      modelContainer.hidden = false;
-
-      threeButton.classList.add("active");
-      staticButton.classList.remove("active");
-
-      threeButton.setAttribute("aria-pressed", "true");
-      staticButton.setAttribute("aria-pressed", "false");
-
-      // Notify the 3D viewer
-      window.dispatchEvent(
-        new Event("scoot3d:show-model")
-      );
-
-    });
-
-  </script>
-
-
   <!-- THREE.JS VIEWER -->
   <script type="module" src="./viewer3ds.js"></script>
+
+  <!-- 2D / 3D SWITCH & INTERACTIVE CONTROLS -->
+  <script>
+    (function () {
+      const staticButton = document.getElementById('show-static');
+      const threeButton = document.getElementById('show-3d');
+      const image = document.getElementById('product-image');
+      const modelContainer = document.getElementById('model-3d-container');
+      const topOverlay = document.getElementById('viewer-top-overlay');
+      const cameraPresetsBar = document.getElementById('camera-presets');
+
+      const btnChangeColour = document.getElementById('btn-change-colour');
+      const btnFold = document.getElementById('btn-fold-scooter');
+      const btnRiding = document.getElementById('btn-riding-position');
+      const btnLights = document.getElementById('btn-lights');
+      const btnReset = document.getElementById('btn-reset-view');
+      const btnHotspots = document.getElementById('toggle-hotspots-btn');
+      const swatchesEl = document.getElementById('colour-swatches');
+
+      const envButtons = document.querySelectorAll('[data-env]');
+      const cameraButtons = document.querySelectorAll('[data-camera]');
+      const steerSlider = document.getElementById('steer-slider');
+      const steerReadout = document.getElementById('steer-readout');
+      const steerCenterBtn = document.getElementById('steer-center-btn');
+
+      let queuedActions = [];
+
+      function show2D() {
+        image.hidden = false;
+        modelContainer.hidden = true;
+        topOverlay.hidden = true;
+        cameraPresetsBar.hidden = true;
+
+        staticButton.classList.add('active');
+        threeButton.classList.remove('active');
+        staticButton.setAttribute('aria-pressed', 'true');
+        threeButton.setAttribute('aria-pressed', 'false');
+      }
+
+      function show3D() {
+        image.hidden = true;
+        modelContainer.hidden = false;
+        topOverlay.hidden = false;
+        cameraPresetsBar.hidden = false;
+
+        threeButton.classList.add('active');
+        staticButton.classList.remove('active');
+        threeButton.setAttribute('aria-pressed', 'true');
+        staticButton.setAttribute('aria-pressed', 'false');
+
+        window.dispatchEvent(new Event('scoot3d:show-model'));
+      }
+
+      function runIn3D(fn) {
+        if (modelContainer.hidden) {
+          show3D();
+        }
+        if (window.scoot3dViewer && window.scoot3dViewer.isLoaded()) {
+          fn(window.scoot3dViewer);
+        } else {
+          queuedActions.push(fn);
+          if (window.scoot3dViewer) {
+            window.scoot3dViewer.ensureLoaded();
+          }
+        }
+      }
+
+      window.addEventListener('scoot3d:model-ready', function () {
+        if (!window.scoot3dViewer) return;
+        while (queuedActions.length > 0) {
+          const fn = queuedActions.shift();
+          fn(window.scoot3dViewer);
+        }
+        syncUIState();
+      });
+
+      function syncUIState() {
+        if (!window.scoot3dViewer) return;
+        const st = window.scoot3dViewer.getState();
+
+        btnFold.classList.toggle('active', st.folded);
+        btnFold.setAttribute('aria-pressed', String(st.folded));
+        btnFold.textContent = st.folded ? 'Unfold Scooter' : 'Fold Scooter';
+
+        btnRiding.classList.toggle('active', st.riding);
+        btnRiding.setAttribute('aria-pressed', String(st.riding));
+        btnRiding.textContent = st.riding ? 'Stop Riding' : 'Riding Position';
+
+        btnLights.classList.toggle('active', st.lightsOn);
+        btnLights.setAttribute('aria-pressed', String(st.lightsOn));
+        btnLights.textContent = st.lightsOn ? 'Lights: On' : 'Lights: Off';
+
+        btnHotspots.classList.toggle('active', st.hotspotsVisible);
+        btnHotspots.setAttribute('aria-pressed', String(st.hotspotsVisible));
+
+        envButtons.forEach(function (b) {
+          const active = b.dataset.env === st.environment;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+
+        if (steerSlider) {
+          steerSlider.value = String(st.steerDeg);
+        }
+        if (steerReadout) {
+          steerReadout.textContent = `${st.steerDeg}°`;
+        }
+
+        const swatchButtons = swatchesEl.querySelectorAll('.colour-swatch');
+        swatchButtons.forEach(function (sw, idx) {
+          sw.classList.toggle('active', idx === st.colourIndex);
+          sw.setAttribute('aria-pressed', String(idx === st.colourIndex));
+        });
+      }
+
+      window.addEventListener('scoot3d:state-updated', syncUIState);
+      window.addEventListener('scoot3d:colour-updated', syncUIState);
+
+      // Build colour swatches
+      const swatches = [
+        { id: 'original', label: 'Original', bg: 'linear-gradient(135deg, #2b3532 50%, #e5e7eb 50%)' },
+        { id: 'charcoal', label: 'Charcoal', bg: '#23282d' },
+        { id: 'forest', label: 'Forest Green', bg: '#184235' },
+        { id: 'amber', label: 'Sunset Amber', bg: '#e58e1a' },
+        { id: 'arctic', label: 'Arctic White', bg: '#e6eaec' },
+        { id: 'cobalt', label: 'Cobalt Blue', bg: '#23599c' },
+        { id: 'crimson', label: 'Crimson Red', bg: '#b82828' }
+      ];
+
+      swatches.forEach(function (item, index) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'colour-swatch' + (index === 0 ? ' active' : '');
+        btn.style.background = item.bg;
+        btn.title = item.label;
+        btn.setAttribute('aria-label', `Colour: ${item.label}`);
+        btn.setAttribute('aria-pressed', index === 0 ? 'true' : 'false');
+        btn.addEventListener('click', function () {
+          runIn3D((v) => v.setColourById(item.id));
+        });
+        swatchesEl.appendChild(btn);
+      });
+
+      staticButton.addEventListener('click', show2D);
+      threeButton.addEventListener('click', show3D);
+
+      btnChangeColour.addEventListener('click', function () {
+        runIn3D((v) => v.cycleColour());
+      });
+
+      btnFold.addEventListener('click', function () {
+        runIn3D((v) => v.toggleFold());
+      });
+
+      btnRiding.addEventListener('click', function () {
+        runIn3D((v) => v.toggleRiding());
+      });
+
+      btnLights.addEventListener('click', function () {
+        runIn3D((v) => v.toggleLights());
+      });
+
+      btnHotspots.addEventListener('click', function () {
+        runIn3D((v) => v.toggleHotspots());
+      });
+
+      btnReset.addEventListener('click', function () {
+        cameraButtons.forEach((b) => b.classList.toggle('active', b.dataset.camera === 'three-quarter'));
+        runIn3D((v) => v.resetView());
+      });
+
+      envButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const envName = btn.dataset.env;
+          runIn3D((v) => v.setEnvironment(envName));
+          envButtons.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+        });
+      });
+
+      cameraButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const preset = btn.dataset.camera;
+          cameraButtons.forEach((b) => b.classList.toggle('active', b === btn));
+          runIn3D((v) => v.setCameraPreset(preset));
+        });
+      });
+
+      if (steerSlider) {
+        steerSlider.addEventListener('input', function () {
+          const deg = Number(steerSlider.value);
+          if (steerReadout) steerReadout.textContent = `${deg}°`;
+          runIn3D((v) => v.setSteerDeg(deg));
+        });
+      }
+
+      if (steerCenterBtn) {
+        steerCenterBtn.addEventListener('click', function () {
+          if (steerSlider) steerSlider.value = '0';
+          if (steerReadout) steerReadout.textContent = '0°';
+          runIn3D((v) => v.setSteerDeg(0));
+        });
+      }
+    })();
+  </script>
 </body>
 
 </html>

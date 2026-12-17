@@ -68,6 +68,78 @@ body {
   height: 100%;
   display: flex;
   flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.scooter-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(22, 41, 35, 0.07);
+  border-color: #c5cdc3;
+}
+
+.catalog-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1.25rem;
+}
+
+.catalog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-pill {
+  border: 1px solid var(--scoot-border);
+  background: #ffffff;
+  color: var(--scoot-dark);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.38rem 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-pill:hover {
+  background: #f3f5f0;
+}
+
+.filter-pill.active {
+  background: var(--scoot-dark);
+  color: #ffffff;
+  border-color: var(--scoot-dark);
+}
+
+.catalog-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--scoot-muted);
+}
+
+.catalog-sort select {
+  border: 1px solid var(--scoot-border);
+  background: #ffffff;
+  color: var(--scoot-dark);
+  font-size: 0.78rem;
+  padding: 0.35rem 0.6rem;
+}
+
+.badge-3d {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(22, 41, 35, 0.88);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 3px 8px;
+  z-index: 2;
 }
 
 /* Contentor das imagens nos cartões (sem cortes) */

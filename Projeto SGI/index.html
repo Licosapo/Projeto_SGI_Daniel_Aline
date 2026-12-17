@@ -22,58 +22,79 @@
 
   <!-- Main Content -->
   <main class="container my-5">
-    
+
     <!-- Hero Section -->
     <section class="mb-5">
       <h1 class="hero-title mb-2">Your city. Your pace.</h1>
-      <p class="hero-subtitle mb-0">Skip the traffic. Find a ride that fits your everyday.</p>
+      <p class="hero-subtitle mb-0">Skip the traffic. Inspect every model in interactive 3D and find a ride that fits your everyday.</p>
     </section>
 
     <!-- Product Grid -->
     <section id="scooters">
-      <h2 class="h5 fw-bold mb-3">All scooters</h2>
-      
-      <div class="row g-4">
-        
+      <div class="catalog-toolbar">
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+          <h2 class="h5 fw-bold mb-0">All scooters</h2>
+          <div class="catalog-filters" role="group" aria-label="Filter scooters">
+            <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-pill" data-filter="lightweight" aria-pressed="false">Lightweight (&le;10 kg)</button>
+            <button type="button" class="filter-pill" data-filter="long-range" aria-pressed="false">Long range (60+ km)</button>
+          </div>
+        </div>
+
+        <div class="catalog-sort">
+          <label for="sort-select">Sort by</label>
+          <select id="sort-select">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="range-desc">Range: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row g-4" id="scooter-grid">
+
         <!-- Card 1: Metro One -->
-        <div class="col-12 col-md-4">
+        <div class="col-12 col-md-4 scooter-item" data-order="1" data-price="249.5" data-range="25" data-weight="6">
           <div class="scooter-card">
             <div id="canvas-metro-one" class="threejs-viewport">
+              <span class="badge-3d">3D Interactive</span>
               <img src="../imagens/metro-one.png" alt="Metro One Electric Scooter">
             </div>
             <h3 class="scooter-title">Metro One</h3>
             <div class="scooter-price discounted-price">€249.50 <small class="original-price">€499</small><small class="discount-percentage">50% OFF</small></div>
             <p class="scooter-tagline">Small footprint. Big freedom.</p>
             <div class="scooter-specs">25 km range · 20 km/h top speed · 6 kg</div>
-            <a href="detalhe.html?model=metro-one" class="btn btn-scoot">View details</a>
+            <a href="detalhe.html?model=metro-one" class="btn btn-scoot">View in 3D &amp; details</a>
           </div>
         </div>
 
         <!-- Card 2: Metro Plus -->
-        <div class="col-12 col-md-4">
+        <div class="col-12 col-md-4 scooter-item" data-order="2" data-price="749" data-range="60" data-weight="16">
           <div class="scooter-card">
             <div id="canvas-metro-plus" class="threejs-viewport">
+              <span class="badge-3d">3D Interactive</span>
               <img src="../imagens/metro-plus.png" alt="Metro Plus Electric Scooter">
             </div>
             <h3 class="scooter-title">Metro Plus</h3>
             <div class="scooter-price">€749</div>
             <p class="scooter-tagline">Go further. Feel every bit less.</p>
             <div class="scooter-specs">60 km range · 30 km/h top speed · 16 kg</div>
-            <a href="detalhe.html?model=metro-plus" class="btn btn-scoot">View details</a>
+            <a href="detalhe.html?model=metro-plus" class="btn btn-scoot">View in 3D &amp; details</a>
           </div>
         </div>
 
         <!-- Card 3: Metro Max -->
-        <div class="col-12 col-md-4">
+        <div class="col-12 col-md-4 scooter-item" data-order="3" data-price="999" data-range="90" data-weight="20">
           <div class="scooter-card">
             <div id="canvas-metro-max" class="threejs-viewport">
+              <span class="badge-3d">3D Interactive</span>
               <img src="../imagens/metro-max.png" alt="Metro Max Electric Scooter">
             </div>
             <h3 class="scooter-title">Metro Max</h3>
             <div class="scooter-price">€999</div>
             <p class="scooter-tagline">More power for whatever's next.</p>
             <div class="scooter-specs">90 km range · 30 km/h top speed · 20 kg</div>
-            <a href="detalhe.html?model=metro-max" class="btn btn-scoot">View details</a>
+            <a href="detalhe.html?model=metro-max" class="btn btn-scoot">View in 3D &amp; details</a>
           </div>
         </div>
 
@@ -110,5 +131,51 @@
 
   <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Catalog Filter & Sort -->
+  <script>
+    (function () {
+      const grid = document.getElementById('scooter-grid');
+      const items = Array.from(grid.querySelectorAll('.scooter-item'));
+      const filterButtons = document.querySelectorAll('[data-filter]');
+      const sortSelect = document.getElementById('sort-select');
+      let currentFilter = 'all';
+
+      function updateGrid() {
+        const sortBy = sortSelect ? sortSelect.value : 'featured';
+        const sorted = items.slice().sort(function (a, b) {
+          if (sortBy === 'price-asc') return Number(a.dataset.price) - Number(b.dataset.price);
+          if (sortBy === 'range-desc') return Number(b.dataset.range) - Number(a.dataset.range);
+          return Number(a.dataset.order) - Number(b.dataset.order);
+        });
+
+        sorted.forEach(function (item) {
+          const weight = Number(item.dataset.weight);
+          const range = Number(item.dataset.range);
+          let visible = true;
+          if (currentFilter === 'lightweight') visible = weight <= 10;
+          if (currentFilter === 'long-range') visible = range >= 60;
+          item.style.display = visible ? '' : 'none';
+          grid.appendChild(item);
+        });
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentFilter = btn.dataset.filter;
+          filterButtons.forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+          updateGrid();
+        });
+      });
+
+      if (sortSelect) {
+        sortSelect.addEventListener('change', updateGrid);
+      }
+    })();
+  </script>
 </body>
 </html>
